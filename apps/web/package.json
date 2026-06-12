@@ -16,7 +16,6 @@
     "@mockapi/data-engine": "*",
     "@mockapi/db": "*",
     "@mockapi/errors": "*",
-    "@mockapi/gateway": "*",
     "@mockapi/logger": "*",
     "@mockapi/router": "*",
     "@mockapi/schema": "*",
