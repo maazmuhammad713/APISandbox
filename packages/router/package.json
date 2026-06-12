@@ -1,0 +1,19 @@
+{
+  "name": "@mockapi/router",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@mockapi/types": "*",
+    "@mockapi/schema": "*",
+    "@mockapi/data-engine": "*",
+    "@mockapi/simulator": "*",
+    "@mockapi/errors": "*"
+  }
+}

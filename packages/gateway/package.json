@@ -1,0 +1,20 @@
+{
+  "name": "@mockapi/gateway",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@mockapi/types": "*",
+    "@mockapi/router": "*",
+    "@mockapi/simulator": "*",
+    "@mockapi/logger": "*",
+    "@mockapi/errors": "*",
+    "@mockapi/auth": "*"
+  }
+}
