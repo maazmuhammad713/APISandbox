@@ -7,8 +7,8 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build -w @mockapi/types && npm run build -w @mockapi/errors && npm run build -w @mockapi/config && npm run build -w @mockapi/logger && npm run build -w @mockapi/schema && npm run build -w @mockapi/data-engine && npm run build -w @mockapi/simulator && npm run build -w @mockapi/router && npm run build -w @mockapi/auth && npm run build -w @mockapi/db && npm run build -w @mockapi/cache && npm run build -w @mockapi/gateway && npm run build -w @mockapi/api",
-    "dev:api": "npm run dev -w @mockapi/api",
+    "build": "npm run build -w @mockapi/types && npm run build -w @mockapi/errors && npm run build -w @mockapi/config && npm run build -w @mockapi/logger && npm run build -w @mockapi/schema && npm run build -w @mockapi/data-engine && npm run build -w @mockapi/simulator && npm run build -w @mockapi/router && npm run build -w @mockapi/auth && npm run build -w @mockapi/db && npm run build -w @mockapi/cache && npm run build -w @mockapi/gateway",
+    "dev": "npm run dev -w web",
     "test": "turbo test",
     "lint": "turbo lint",
     "clean": "turbo clean"
