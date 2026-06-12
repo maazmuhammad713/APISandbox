@@ -15,6 +15,7 @@
     "@mockapi/simulator": "*",
     "@mockapi/logger": "*",
     "@mockapi/errors": "*",
-    "@mockapi/auth": "*"
+    "@mockapi/auth": "*",
+    "@mockapi/cache": "*"
   }
 }

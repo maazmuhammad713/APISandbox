@@ -5,7 +5,7 @@ export interface ProjectDocument extends Document {
   name: string;
   description?: string;
   ownerId: string;
-  projectSchema: ProjectSchema;  // renamed to avoid conflict with mongoose Document.schema
+  projectSchema: ProjectSchema;
   status: ProjectStatus;
   apiKey: string;
   baseUrl: string;
@@ -71,6 +71,7 @@ const ProjectMongoSchema = new Schema<ProjectDocument>(
 );
 
 ProjectMongoSchema.index({ ownerId: 1 });
-ProjectMongoSchema.index({ apiKey: 1 });
 
-export const ProjectModel = mongoose.model<ProjectDocument>("Project", ProjectMongoSchema);
+export const ProjectModel =
+  (mongoose.models["Project"] as mongoose.Model<ProjectDocument>) ||
+  mongoose.model<ProjectDocument>("Project", ProjectMongoSchema);
