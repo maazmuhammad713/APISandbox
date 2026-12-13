@@ -2,12 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { ProjectModel } from "@mockapi/db";
 import { getResource } from "@mockapi/schema";
 import { applySimulation } from "@mockapi/simulator";
-import { cacheGet, cacheSet } from "@mockapi/cache";
+import { cacheGet, cacheSetIfAbsent } from "@mockapi/cache";
 import { handleList, handleGetById, handleCreate, handleUpdate, handleDelete } from "@mockapi/router";
 import { AppError, InvalidApiKeyError } from "@mockapi/errors";
 import { ProjectSchema, PaginationQuery } from "@mockapi/types";
 import { GeneratedRecord } from "@mockapi/data-engine";
 import { ensureDB } from "@/lib/db";
+import { projectCacheKey } from "@/lib/project-cache";
 import { getRedis } from "@/lib/redis";
 import { error } from "@/lib/response";
 
@@ -18,7 +19,7 @@ interface ProjectContext {
 
 async function resolveProject(apiKey: string): Promise<ProjectContext | null> {
   const redis = getRedis();
-  const cacheKey = `project:apikey:${apiKey}`;
+  const cacheKey = projectCacheKey(apiKey);
 
   const cached = await cacheGet<ProjectContext>(redis, cacheKey);
   if (cached) return cached;
@@ -28,7 +29,8 @@ async function resolveProject(apiKey: string): Promise<ProjectContext | null> {
   if (!project) return null;
 
   const ctx: ProjectContext = { projectId: project.id as string, schema: project.projectSchema };
-  await cacheSet(redis, cacheKey, ctx, 300);
+  // Only if absent: the project may have changed since we read it (see clearProjectCache).
+  await cacheSetIfAbsent(redis, cacheKey, ctx, 300);
   return ctx;
 }
 

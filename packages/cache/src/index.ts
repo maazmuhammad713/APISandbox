@@ -4,7 +4,8 @@ let client: Redis | null = null;
 
 export function getCache(redisUrl: string): Redis {
   if (!client) {
-    client = new Redis(redisUrl, { lazyConnect: true });
+    // Without commandTimeout, commands wait 10+ seconds for retries when Redis is down.
+    client = new Redis(redisUrl, { lazyConnect: true, commandTimeout: 2000 });
   }
   return client;
 }
@@ -34,6 +35,15 @@ export async function cacheSet(
   ttlSeconds = 300
 ): Promise<void> {
   await redis.set(key, JSON.stringify(value), "EX", ttlSeconds);
+}
+
+export async function cacheSetIfAbsent(
+  redis: Redis,
+  key: string,
+  value: unknown,
+  ttlSeconds = 300
+): Promise<void> {
+  await redis.set(key, JSON.stringify(value), "EX", ttlSeconds, "NX");
 }
 
 export async function cacheDel(redis: Redis, key: string): Promise<void> {
