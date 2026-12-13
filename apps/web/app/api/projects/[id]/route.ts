@@ -4,6 +4,7 @@ import { parseSchema } from "@mockapi/schema";
 import { NotFoundError, ForbiddenError } from "@mockapi/errors";
 import { ensureDB } from "@/lib/db";
 import { getAuthUser } from "@/lib/auth";
+import { clearProjectCache } from "@/lib/project-cache";
 import { ok, error } from "@/lib/response";
 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -40,6 +41,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     if (schema) project.projectSchema = parseSchema(schema);
 
     await project.save();
+    await clearProjectCache(project.apiKey);
     return ok(project);
   } catch (err) {
     return error(err);
@@ -57,6 +59,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
     if (project.ownerId !== userId) throw new ForbiddenError();
 
     await project.deleteOne();
+    await clearProjectCache(project.apiKey);
     return ok({ message: "Project deleted" });
   } catch (err) {
     return error(err);
