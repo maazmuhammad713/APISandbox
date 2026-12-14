@@ -2,15 +2,16 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/navbar";
-import { useAuthStore } from "@/store/auth";
+import { useAuthReady, useAuthStore } from "@/store/auth";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const token = useAuthStore((s) => s.token);
+  const ready = useAuthReady();
 
   useEffect(() => {
-    if (!token) router.replace("/login");
-  }, [token, router]);
+    if (ready && !token) router.replace("/login");
+  }, [ready, token, router]);
 
   if (!token) return null;
 
