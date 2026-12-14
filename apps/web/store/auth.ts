@@ -1,4 +1,5 @@
 "use client";
+import { useSyncExternalStore } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
@@ -27,3 +28,13 @@ export const useAuthStore = create<AuthState>()(
     { name: "mockapi-auth" }
   )
 );
+
+const subscribeToNothing = () => () => {};
+
+/**
+ * False while React takes over the server's HTML, because the saved sign-in is
+ * not visible yet. Wait for this before treating a missing token as signed out.
+ */
+export function useAuthReady() {
+  return useSyncExternalStore(subscribeToNothing, () => true, () => false);
+}
