@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import { TerminalBackground } from "@/components/terminal-background";
 import { ArrowRight, Check, Minus, Bug, Mail, ExternalLink, AlertTriangle, CheckCircle2, Zap, Shield, Code2, Layers, SlidersHorizontal, Key } from "lucide-react";
 
 const SM = { fontFamily: "var(--font-space-mono)" } as const;
@@ -169,9 +170,9 @@ export default function LandingPage() {
 
       {/* ── Nav ───────────────────────────────────────────────────── */}
       <nav className="sticky top-0 z-50 border-b border-border bg-[#080808]/95 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
-          <div className="flex items-center gap-8">
-            <Link href="/" className="flex items-center gap-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-8 min-w-0">
+            <Link href="/" className="flex items-center gap-2 shrink-0">
               <div className="h-6 w-6 rounded bg-[#4ade80] flex items-center justify-center shrink-0">
                 <span className="text-[#080808] text-[10px] font-black" style={SM}>A</span>
               </div>
@@ -186,10 +187,10 @@ export default function LandingPage() {
               <a href="#contact"   className="hover:text-foreground transition-colors">Contact</a>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <Link href="/login"    className="text-sm text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5">Sign in</Link>
-            <Link href="/register" className="inline-flex items-center gap-1.5 text-sm font-medium bg-[#4ade80] text-[#080808] px-4 py-1.5 rounded-lg hover:bg-[#4ade80]/90 transition-colors" style={SM}>
-              Get started <ArrowRight className="h-3.5 w-3.5" />
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+            <Link href="/login"    className="whitespace-nowrap text-xs sm:text-sm text-muted-foreground hover:text-foreground transition-colors px-2 sm:px-3 py-1.5">Sign in</Link>
+            <Link href="/register" className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs sm:text-sm font-medium bg-[#4ade80] text-[#080808] px-3 sm:px-4 py-1.5 rounded-lg hover:bg-[#4ade80]/90 transition-colors" style={SM}>
+              Get started <ArrowRight className="hidden sm:block h-3.5 w-3.5" />
             </Link>
           </div>
         </div>
@@ -198,9 +199,10 @@ export default function LandingPage() {
       {/* ── Hero ──────────────────────────────────────────────────── */}
       <section className="relative border-b border-border overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
+        <TerminalBackground />
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#4ade80]/30 to-transparent" />
 
-        <div className="max-w-7xl mx-auto px-6 pt-20 pb-16">
+        <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-16">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 border border-[#4ade80]/25 bg-[#4ade80]/8 rounded-full px-3 py-1 mb-6">
               <GreenDot />
@@ -229,7 +231,7 @@ export default function LandingPage() {
         </div>
 
         {/* Stats bar */}
-        <div className="border-t border-border">
+        <div className="relative border-t border-border">
           <div className="max-w-7xl mx-auto px-6 py-4 grid grid-cols-2 sm:grid-cols-4 gap-4">
             {[
               ["16",       "Field types"],
